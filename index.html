@@ -3,330 +3,189 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Isabella Rosa | Qualidade de Software e Gestão de QA</title>
-<meta name="description" content="Portfólio de Isabella Rosa, Analista de Qualidade de Software (QA) em Campinas, SP. Métricas de qualidade, causa raiz, padrões de QA e apoio ao time.">
-<link rel="icon" href="data:,">
+<title>Isabella Rosa | QA</title>
+<meta name="description" content="Isabella Rosa, analista de qualidade de software em Campinas, SP. Olho o que ninguém olhou e transformo isso em processo para o time.">
+<meta name="theme-color" content="#0d0d10">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230d0d10'/%3E%3Ccircle cx='14' cy='14' r='7' stroke='%23c6ff3d' stroke-width='3' fill='none'/%3E%3Cpath d='M19 19l6 6' stroke='%23c6ff3d' stroke-width='3.5' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 
-<header class="header">
-  <div class="container header__inner">
-    <a href="#top" class="header__name">Isabella Rosa</a>
-    <nav class="nav" id="nav">
-      <a href="#sobre">Sobre</a>
-      <a href="#experiencia">Experiência</a>
-      <a href="#cases">Cases</a>
-      <a href="#skills">Competências</a>
-      <a href="#formacao">Formação</a>
-      <a href="#contato">Contato</a>
-    </nav>
-    <div class="header__actions">
-      <button id="theme-toggle" class="icon-btn" aria-label="Alternar tema claro/escuro" title="Alternar tema">
-        <span id="theme-icon">☾</span>
-      </button>
-      <button id="nav-toggle" class="icon-btn nav-toggle" aria-label="Abrir menu">☰</button>
-    </div>
-  </div>
+<header class="nav">
+  <a href="#top" class="nav__logo">IR/QA</a>
+  <nav class="nav__links">
+    <a href="#sobre">sobre</a>
+    <a href="#trabalho">trabalho</a>
+    <a href="#trajetoria">trajetória</a>
+    <a href="#contato">contato</a>
+  </nav>
+  <span class="nav__clock">Campinas, SP · <span id="clock">--:--</span></span>
 </header>
 
 <main id="top">
 
-  <section class="hero container">
-    <div class="hero__text">
-      <p class="hero__eyebrow">Olá, eu sou</p>
-      <h1>Isabella Rosa</h1>
-      <h2 class="hero__title">Analista de Qualidade de Software (QA) · Gestão da Qualidade</h2>
-      <p class="hero__lead">
-        Mais de 5 anos em testes de software. Hoje uso métricas de bugs para orientar
-        decisões de produto e tecnologia. Criei o scorecard de qualidade do meu time e
-        apoio dois QAs júniores.
-      </p>
-      <p class="hero__location">📍 Campinas, SP</p>
-      <div class="hero__actions">
-        <a href="#contato" class="btn btn--primary">Entrar em contato</a>
-        <a href="assets/isabella-rosa-curriculo-qa.pdf" class="btn btn--ghost" download>Baixar currículo (PDF)</a>
+  <!-- HERO -->
+  <section class="hero" id="hero">
+    <div class="hero__layer hero__layer--base" aria-hidden="false">
+      <h1 class="hero__title">
+        <span class="line">Isabella</span>
+        <span class="line line--outline">Rosa</span>
+        <span class="line">QA Lead<sup>*</sup></span>
+      </h1>
+    </div>
+
+    <!-- camada revelada pela lupa -->
+    <div class="hero__layer hero__layer--lens" id="lensLayer" aria-hidden="true">
+      <div class="hero__title">
+        <span class="line">Isabella</span>
+        <span class="line">Rosa</span>
+        <span class="line">QA Lead<sup>*</sup></span>
       </div>
+      <span class="note n1">✓ 5+ anos testando</span>
+      <span class="note n2">✓ curiosa por padrão</span>
+      <span class="note n3">✓ causa raiz</span>
+      <span class="note n4">✓ olho de detalhe</span>
     </div>
-    <div class="hero__avatar" aria-hidden="true">IR</div>
-  </section>
 
-  <section class="competencies container">
-    <div class="comp-grid">
-      <article class="comp-card">
-        <span class="comp-card__icon">📊</span>
-        <h3>Métricas de qualidade</h3>
-        <p>Scorecard com DDR/DER, SLA, tempo de correção, reincidência e retrabalho.</p>
-      </article>
-      <article class="comp-card">
-        <span class="comp-card__icon">🔍</span>
-        <h3>Causa raiz</h3>
-        <p>Investigação de bugs reincidentes, adotada como processo pelos times.</p>
-      </article>
-      <article class="comp-card">
-        <span class="comp-card__icon">🧭</span>
-        <h3>Padrões e processos de QA</h3>
-        <p>Abertura de bugs, pré-análise de cobertura e validação de tickets.</p>
-      </article>
-      <article class="comp-card">
-        <span class="comp-card__icon">🤝</span>
-        <h3>Apoio ao time</h3>
-        <p>Backlog e prioridades de QA, com apoio a dois QAs júniores.</p>
-      </article>
-      <article class="comp-card">
-        <span class="comp-card__icon">🧪</span>
-        <h3>Testes e automação</h3>
-        <p>Planejamento, regressão, API REST, Pytest e Playwright.</p>
-      </article>
+    <div class="lens" id="lens" aria-hidden="true"><span class="lens__tag">inspecionando…</span></div>
+
+    <div class="hero__foot">
+      <p>Analista de qualidade com mais de 5 anos. Olho o que ninguém olhou e transformo isso em processo para o time.</p>
+      <a href="#trajetoria" class="hero__wip">*liderança de QA: em construção →</a>
     </div>
   </section>
 
-  <section id="sobre" class="section container">
-    <h2 class="section__title">Sobre</h2>
-    <p class="section__lead">
-      Sou Analista de QA na Cesla, responsável pelos testes de um produto SaaS. Além de
-      testar, acompanho a qualidade com dados. Criei o scorecard do time, painéis no
-      Azure DevOps e a investigação de causa raiz para bugs reincidentes.
+  <!-- MARQUEE -->
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee__track">
+      <span>Estratégia de testes ✦ Métricas de qualidade ✦ Causa raiz ✦ Azure DevOps ✦ DDR/DER ✦ SLA ✦ Regressão ✦ API REST ✦ Pytest ✦ Playwright ✦ BDD ✦ Scrum ✦ </span>
+      <span>Estratégia de testes ✦ Métricas de qualidade ✦ Causa raiz ✦ Azure DevOps ✦ DDR/DER ✦ SLA ✦ Regressão ✦ API REST ✦ Pytest ✦ Playwright ✦ BDD ✦ Scrum ✦ </span>
+    </div>
+  </div>
+
+  <!-- SOBRE -->
+  <section class="section" id="sobre">
+    <p class="label">[01] sobre</p>
+    <p class="statement reveal">
+      Sou a Isa. Trabalho com testes desde 2021 e hoje cuido da qualidade de um produto
+      SaaS na <em>Cesla</em>. Gosto de entender <em>por que</em> o bug aconteceu, não só
+      de achar. Uso dados para o time decidir melhor e quero levar isso para
+      a <em>liderança de QA</em>.
     </p>
-    <p class="section__lead">
-      Antes, passei quase 4 anos na SiDi, do estágio ao cargo de júnior, com testes de API,
-      regressão e automação. Hoje quero crescer para liderança de QA. Gosto de definir
-      padrões, conversar com produto e tecnologia e ajudar o time a evoluir.
-    </p>
+    <div class="facts">
+      <div class="fact reveal"><span class="fact__n">5+</span><span>anos em testes de software</span></div>
+      <div class="fact reveal"><span class="fact__n">12</span><span>indicadores no scorecard que criei</span></div>
+      <div class="fact reveal"><span class="fact__n">2</span><span>QAs júniores que apoio</span></div>
+      <div class="fact reveal"><span class="fact__n">3</span><span>etapas na SiDi, do estágio ao júnior</span></div>
+    </div>
   </section>
 
-  <section id="experiencia" class="section container">
-    <h2 class="section__title">Experiência</h2>
+  <!-- TRABALHO -->
+  <section class="section" id="trabalho">
+    <p class="label">[02] trabalho</p>
+    <h2 class="section__title">O que eu construí</h2>
+
+    <ol class="cases">
+      <li class="case reveal">
+        <span class="case__n">01</span>
+        <div class="case__body">
+          <h3>Scorecard de qualidade</h3>
+          <p>12 indicadores para saber se o produto está melhorando. DDR/DER, SLA, tempo de correção, reincidência e retrabalho.</p>
+        </div>
+        <span class="case__tags">métricas · gestão</span>
+      </li>
+      <li class="case reveal">
+        <span class="case__n">02</span>
+        <div class="case__body">
+          <h3>Painéis no Azure DevOps</h3>
+          <p>Integrados à API do Azure DevOps. Evolução de bugs, reincidência, SLA, meta anual de redução de bugs e progresso da automação.</p>
+        </div>
+        <span class="case__tags">dados · azure devops</span>
+      </li>
+      <li class="case reveal">
+        <span class="case__n">03</span>
+        <div class="case__body">
+          <h3>Causa raiz de bug que volta</h3>
+          <p>Propus e implantei a investigação de bugs reincidentes. Fato, causa e ação. Virou processo nos times de produto e tecnologia.</p>
+        </div>
+        <span class="case__tags">processo · melhoria contínua</span>
+      </li>
+      <li class="case reveal">
+        <span class="case__n">04</span>
+        <div class="case__body">
+          <h3>Padrões de QA e time</h3>
+          <p>Defini como abrir bugs, fazer pré-análise de cobertura e validar tickets. Organizo o backlog de QA e apoio dois QAs júniores.</p>
+        </div>
+        <span class="case__tags">pessoas · padrões</span>
+      </li>
+    </ol>
+  </section>
+
+  <!-- TRAJETÓRIA -->
+  <section class="section" id="trajetoria">
+    <p class="label">[03] trajetória</p>
+    <h2 class="section__title">Até aqui</h2>
 
     <div class="timeline">
-      <article class="timeline__item">
-        <div class="timeline__header">
-          <h3>Analista de Testes de Software</h3>
-          <span class="timeline__period">ago/2025 – atual</span>
-        </div>
-        <p class="timeline__company">Cesla · Campinas, SP (híbrido)</p>
-        <p class="timeline__context">SaaS de segurança do trabalho, compliance e produtividade industrial, em time Scrum.</p>
-        <ul class="timeline__list">
-          <li>Responsável pelos testes de um dos produtos da plataforma. Planejamento, cenários em BDD, execução, regressão e validação de tickets.</li>
-          <li>Criei o scorecard de qualidade do time, com 12 indicadores (DDR/DER, SLA, tempo de correção, reincidência, retrabalho).</li>
-          <li>Propus e implantei a investigação de causa raiz para bugs reincidentes. Hoje é processo nos times de produto e tecnologia.</li>
-          <li>Desenvolvi painéis integrados à API do Azure DevOps. Mostram evolução de bugs, reincidência, SLA, meta anual de redução de bugs e progresso da automação.</li>
-          <li>Defini os padrões de QA do time, como abertura de bugs, pré-análise de cobertura e validação de tickets.</li>
-          <li>Conduzo reuniões quinzenais de qualidade com produto, tecnologia, suporte e liderança.</li>
-          <li>Organizo o backlog de QA e as prioridades do time, apoiando dois QAs júniores.</li>
-        </ul>
-        <div class="tags">
-          <span class="tag">Gestão da qualidade</span>
-          <span class="tag">Métricas de QA</span>
-          <span class="tag">Causa raiz</span>
-          <span class="tag">Azure DevOps</span>
-          <span class="tag">BDD</span>
-          <span class="tag">Regressão</span>
-          <span class="tag">Scrum</span>
-          <span class="tag">SaaS</span>
-        </div>
-      </article>
+      <div class="row row--next reveal">
+        <span class="row__when">próximo</span>
+        <span class="row__role">Liderança de QA</span>
+        <span class="row__where">em construção</span>
+      </div>
+      <div class="row row--now reveal">
+        <span class="row__when">2025 – hoje</span>
+        <span class="row__role">Analista de Testes de Software</span>
+        <span class="row__where">Cesla</span>
+      </div>
+      <div class="row reveal">
+        <span class="row__when">2023 – 2025</span>
+        <span class="row__role">Desenvolvedora de Testes Júnior</span>
+        <span class="row__where">SiDi</span>
+      </div>
+      <div class="row reveal">
+        <span class="row__when">2023</span>
+        <span class="row__role">Trainee de Testes</span>
+        <span class="row__where">SiDi</span>
+      </div>
+      <div class="row reveal">
+        <span class="row__when">2021 – 2023</span>
+        <span class="row__role">Estágio em Testes</span>
+        <span class="row__where">SiDi</span>
+      </div>
+    </div>
 
-      <article class="timeline__item">
-        <div class="timeline__header">
-          <h3>Desenvolvedora de Testes</h3>
-          <span class="timeline__period">ago/2021 – mai/2025</span>
-        </div>
-        <p class="timeline__company">SiDi · Campinas, SP (híbrido)</p>
-        <p class="timeline__context">Júnior (ago/2023 – mai/2025) · Trainee (abr/2023 – ago/2023) · Estágio (ago/2021 – abr/2023)</p>
-        <p class="timeline__context">Aplicação web de microsserviços em nuvem, em time ágil.</p>
-        <ul class="timeline__list">
-          <li>Testes de API REST e de contrato com Postman e Pytest.</li>
-          <li>Apoio à automação de testes de back-end e front-end com Pytest e Playwright, e a fluxos de CI no GitHub Actions.</li>
-          <li>Planejamento de testes, com análise de histórias de usuário, testes estáticos e casos de teste.</li>
-          <li>Análise de defeitos escapados (EDA) para entender falhas que chegaram à produção e melhorar a cobertura.</li>
-          <li>Testes funcionais e de regressão e registro de bugs, desde o estágio.</li>
-        </ul>
-        <div class="tags">
-          <span class="tag">API REST</span>
-          <span class="tag">Testes de contrato</span>
-          <span class="tag">EDA</span>
-          <span class="tag">Pytest</span>
-          <span class="tag">Playwright</span>
-          <span class="tag">Postman</span>
-          <span class="tag">GitHub Actions</span>
-          <span class="tag">Jira</span>
-        </div>
-      </article>
-
-      <article class="timeline__item">
-        <div class="timeline__header">
-          <h3>Jovem Aprendiz · Administrativo</h3>
-          <span class="timeline__period">jan/2021 – jul/2021</span>
-        </div>
-        <p class="timeline__company">Kuehne+Nagel</p>
-        <ul class="timeline__list">
-          <li>Apoio ao financeiro com pagamentos, planilhas, emissão de documentos e faturamento.</li>
-        </ul>
-      </article>
+    <div class="info">
+      <div class="reveal"><p class="label">formação</p><p>Tecnóloga em ADS · UNISAL · 2023</p><p>Técnico em Informática · Salesiana São José · 2020</p></div>
+      <div class="reveal"><p class="label">ferramentas</p><p>Azure DevOps, Jira, Pytest, Playwright, Postman, GitHub Actions, Git</p></div>
+      <div class="reveal"><p class="label">idiomas</p><p>Português nativo</p><p>Inglês intermediário</p></div>
     </div>
   </section>
 
-  <section id="cases" class="section container">
-    <h2 class="section__title">Cases de qualidade</h2>
-    <div class="projects-grid">
-      <article class="project-card">
-        <h3>Scorecard de qualidade</h3>
-        <p>
-          12 indicadores para acompanhar a saúde do produto. DDR/DER, SLA, tempo de
-          correção, reincidência e retrabalho. Base das reuniões de qualidade com a liderança.
-        </p>
-        <div class="tags">
-          <span class="tag">Métricas</span>
-          <span class="tag">DDR/DER</span>
-          <span class="tag">SLA</span>
-        </div>
-      </article>
-      <article class="project-card">
-        <h3>Painéis no Azure DevOps</h3>
-        <p>
-          Painéis integrados à API do Azure DevOps. Mostram evolução e reincidência de bugs,
-          SLA, meta anual de redução de bugs e progresso da automação.
-        </p>
-        <div class="tags">
-          <span class="tag">Azure DevOps API</span>
-          <span class="tag">Dashboards</span>
-        </div>
-      </article>
-      <article class="project-card">
-        <h3>Causa raiz de bugs reincidentes</h3>
-        <p>
-          Propus e implantei a investigação de causa raiz. Cada bug reincidente é analisado
-          em fato, causa e ação. Virou processo dos times de produto e tecnologia.
-        </p>
-        <div class="tags">
-          <span class="tag">Causa raiz</span>
-          <span class="tag">Melhoria contínua</span>
-        </div>
-      </article>
-    </div>
-  </section>
-
-  <section id="skills" class="section container">
-    <h2 class="section__title">Competências</h2>
-    <div class="skills-grid">
-      <div class="skill-group">
-        <h3>Gestão e métricas</h3>
-        <div class="tags">
-          <span class="tag">Scorecard de qualidade</span>
-          <span class="tag">DDR/DER</span>
-          <span class="tag">SLA</span>
-          <span class="tag">Reincidência</span>
-          <span class="tag">Dashboards de qualidade</span>
-          <span class="tag">Azure DevOps</span>
-          <span class="tag">Backlog de QA</span>
-          <span class="tag">Padrões de QA</span>
-        </div>
-      </div>
-      <div class="skill-group">
-        <h3>Testes</h3>
-        <div class="tags">
-          <span class="tag">Planejamento de testes</span>
-          <span class="tag">Casos de teste</span>
-          <span class="tag">BDD</span>
-          <span class="tag">Regressão</span>
-          <span class="tag">API REST</span>
-          <span class="tag">Testes de contrato</span>
-          <span class="tag">Análise de causa raiz</span>
-          <span class="tag">EDA</span>
-        </div>
-      </div>
-      <div class="skill-group">
-        <h3>Automação e ferramentas</h3>
-        <div class="tags">
-          <span class="tag">Pytest</span>
-          <span class="tag">Playwright</span>
-          <span class="tag">Postman</span>
-          <span class="tag">GitHub Actions</span>
-          <span class="tag">Git</span>
-        </div>
-      </div>
-      <div class="skill-group">
-        <h3>Métodos e comunicação</h3>
-        <div class="tags">
-          <span class="tag">Scrum</span>
-          <span class="tag">Comunicação com liderança</span>
-          <span class="tag">Produto, tecnologia e suporte</span>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="formacao" class="section container">
-    <h2 class="section__title">Formação</h2>
-    <ul class="education-list">
-      <li>
-        <strong>Tecnóloga em Análise e Desenvolvimento de Sistemas</strong>
-        <span>UNISAL · 2021 – 2023</span>
-      </li>
-      <li>
-        <strong>Técnico em Informática</strong>
-        <span>Escola Salesiana São José · 2019 – 2020</span>
-      </li>
-    </ul>
-
-    <h2 class="section__title section__title--spaced">Cursos</h2>
-    <ul class="education-list">
-      <li>
-        <strong>Aprendendo a Testar</strong>
-        <span>4ALL Tests · 2023</span>
-      </li>
-    </ul>
-
-    <h2 class="section__title section__title--spaced">Idiomas</h2>
-    <ul class="education-list">
-      <li>
-        <strong>Português</strong>
-        <span>Nativo</span>
-      </li>
-      <li>
-        <strong>Inglês</strong>
-        <span>Intermediário</span>
-      </li>
-    </ul>
-  </section>
-
-  <section id="contato" class="section container">
-    <h2 class="section__title">Contato</h2>
-    <p class="section__lead">
-      Busco vagas de QA pleno ou sênior e de liderança em qualidade. Remoto, ou híbrido
-      em Campinas e região. Vamos conversar?
-    </p>
-    <div class="contact-grid">
-      <a class="contact-card" href="mailto:isabellarosalimaa@gmail.com">
-        <span class="contact-card__icon">✉️</span>
-        <span>isabellarosalimaa@gmail.com</span>
-      </a>
-      <a class="contact-card" href="tel:+5512991451015">
-        <span class="contact-card__icon">📞</span>
-        <span>(12) 99145-1015</span>
-      </a>
-      <a class="contact-card" href="https://www.linkedin.com/in/isabellarosalima" target="_blank" rel="noopener">
-        <span class="contact-card__icon">💼</span>
-        <span>LinkedIn</span>
-      </a>
-      <a class="contact-card" href="assets/isabella-rosa-curriculo-qa.pdf" download>
-        <span class="contact-card__icon">📄</span>
-        <span>Currículo (PDF)</span>
-      </a>
-      <a class="contact-card" href="https://github.com/isabellarl" target="_blank" rel="noopener">
-        <span class="contact-card__icon">🐙</span>
-        <span>GitHub</span>
-      </a>
+  <!-- CONTATO -->
+  <section class="section contact" id="contato">
+    <p class="label">[04] contato</p>
+    <a class="contact__big" href="mailto:isabellarosalimaa@gmail.com">
+      <span>Vamos</span>
+      <span class="line--outline">conversar</span>
+      <span class="contact__arrow">↗</span>
+    </a>
+    <p class="contact__sub">Aberta a vagas de QA pleno, sênior e liderança. Remoto ou híbrido em Campinas e região.</p>
+    <div class="contact__links">
+      <a href="mailto:isabellarosalimaa@gmail.com">isabellarosalimaa@gmail.com</a>
+      <a href="https://www.linkedin.com/in/isabellarosalima" target="_blank" rel="noopener">LinkedIn ↗</a>
+      <a href="tel:+5512991451015">(12) 99145-1015</a>
+      <a href="assets/isabella-rosa-curriculo-qa.pdf" download>Currículo PDF ↓</a>
     </div>
   </section>
 
 </main>
 
 <footer class="footer">
-  <div class="container">
-    <p>&copy; <span id="year"></span> Isabella Rosa</p>
-  </div>
+  <span>© <span id="year"></span> Isabella Rosa</span>
+  <span>testado em mais de um navegador ✓</span>
 </footer>
 
 <script src="script.js"></script>
