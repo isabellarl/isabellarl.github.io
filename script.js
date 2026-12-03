@@ -2,7 +2,8 @@
   var root = document.documentElement;
   var toggle = document.getElementById("theme-toggle");
   var icon = document.getElementById("theme-icon");
-  var stored = localStorage.getItem("theme");
+  var stored = null;
+  try { stored = localStorage.getItem("theme"); } catch (e) {}
 
   function applyTheme(theme) {
     if (theme === "dark" || theme === "light") {
@@ -20,7 +21,7 @@
     var current = root.getAttribute("data-theme");
     var isDark = current === "dark" || (!current && window.matchMedia("(prefers-color-scheme: dark)").matches);
     var next = isDark ? "light" : "dark";
-    localStorage.setItem("theme", next);
+    try { localStorage.setItem("theme", next); } catch (e) {}
     applyTheme(next);
   });
 
