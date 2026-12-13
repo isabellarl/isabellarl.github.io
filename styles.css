@@ -1,10 +1,10 @@
 :root {
-  --bg: #0d0d10;
-  --grid: #18181e;
-  --ink: #ececf1;
-  --muted: #8b8b98;
-  --line: #26262e;
-  --lime: #c6ff3d;
+  --bg: #0b1a33;
+  --grid: #10234a;
+  --ink: #f5f1ec;
+  --muted: #9dabc4;
+  --line: #1d3560;
+  --lime: #ff7a6b;
   --display: "Syne", "Arial Black", sans-serif;
   --mono: "IBM Plex Mono", ui-monospace, Consolas, monospace;
   --sans: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
@@ -106,7 +106,7 @@ a { color: inherit; }
 .hero__foot {
   position: relative; z-index: 6;
   display: flex; justify-content: space-between; align-items: end; gap: 32px;
-  font-family: var(--mono); font-size: .95rem; color: #a8a8b4; margin-top: 48px;
+  font-family: var(--mono); font-size: .95rem; color: #b9c4d8; margin-top: 48px;
 }
 .hero__foot p { max-width: 470px; margin: 0; }
 .hero__wip { text-decoration: none; white-space: nowrap; }
@@ -176,7 +176,7 @@ a { color: inherit; }
 .row--next .row__when, .row--next .row__where { color: var(--lime); }
 
 .info { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; margin-top: 72px; }
-.info p:not(.label) { margin: 0 0 4px; color: #c2c2cc; }
+.info p:not(.label) { margin: 0 0 4px; color: #ccd5e4; }
 
 /* CONTACT */
 .contact { padding-bottom: 96px; }
