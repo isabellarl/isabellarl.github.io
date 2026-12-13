@@ -183,7 +183,7 @@ a { color: inherit; }
 .contact__big {
   display: block; text-decoration: none; margin: 10px 0 36px;
   font-family: var(--display); font-weight: 800; text-transform: uppercase;
-  font-size: clamp(2rem, 8vw, 10rem); line-height: .86; letter-spacing: -.03em;
+  font-size: clamp(1.6rem, 8vw, 10rem); line-height: .86; letter-spacing: -.03em;
 }
 .contact__big span { display: inline-block; }
 .contact__big > span:first-child { display: block; }
@@ -220,12 +220,12 @@ a { color: inherit; }
 }
 
 @media (max-width: 640px) {
-  .nav { grid-template-columns: 1fr auto; }
-  .nav__links { display: none; }
-  .hero { cursor: auto; padding-top: 96px; min-height: 0; }
+  .nav { grid-template-columns: 1fr auto; row-gap: 10px; padding-top: 16px; padding-bottom: 14px; }
+  .nav__links { grid-column: 1 / -1; grid-row: 2; gap: 18px; font-size: .8rem; }
+  .hero { cursor: auto; padding-top: 116px; min-height: 0; }
   .hero__foot { margin-top: 140px; }
   .hero__title { font-size: 12vw; }
-  .hero__layer--lens { padding-top: 96px; }
+  .hero__layer--lens { padding-top: 116px; }
   .line--outline { -webkit-text-stroke-width: 1.4px; }
   .lens { width: 150px; height: 150px; margin: -75px 0 0 -75px; }
   .lens::after { width: 56px; right: -46px; bottom: 8px; }
