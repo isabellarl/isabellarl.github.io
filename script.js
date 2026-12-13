@@ -1,16 +1,4 @@
 (function () {
-  // Relógio de Campinas
-  var clock = document.getElementById("clock");
-  function tick() {
-    try {
-      clock.textContent = new Intl.DateTimeFormat("pt-BR", {
-        hour: "2-digit", minute: "2-digit", timeZone: "America/Sao_Paulo"
-      }).format(new Date());
-    } catch (e) {}
-  }
-  tick();
-  setInterval(tick, 30000);
-
   document.getElementById("year").textContent = new Date().getFullYear();
 
   // Lupa que inspeciona o hero
