@@ -11,6 +11,14 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
+<script>
+  (function () {
+    var t = null;
+    try { t = localStorage.getItem("tema"); } catch (e) {}
+    if (t !== "claro" && t !== "escuro") t = matchMedia("(prefers-color-scheme: light)").matches ? "claro" : "escuro";
+    document.documentElement.setAttribute("data-theme", t);
+  })();
+</script>
 </head>
 <body>
 
@@ -20,8 +28,12 @@
     <a href="#sobre">sobre</a>
     <a href="#trabalho">trabalho</a>
     <a href="#trajetoria">trajetória</a>
+    <a href="#habilidades">habilidades</a>
     <a href="#contato">contato</a>
   </nav>
+  <button class="theme-toggle" id="themeToggle" type="button" aria-label="Mudar o tema">
+    <span class="theme-toggle__dot" aria-hidden="true"></span><span class="theme-toggle__text">tema claro</span>
+  </button>
 </header>
 
 <main id="top">
@@ -75,10 +87,10 @@
       decidir <em>melhor</em>.
     </p>
     <div class="facts">
-      <div class="fact reveal"><span class="fact__n">5+</span><span>anos em testes de software</span></div>
-      <div class="fact reveal"><span class="fact__n">12</span><span>indicadores no scorecard que criei</span></div>
-      <div class="fact reveal"><span class="fact__n">2</span><span>QAs júniores que apoio</span></div>
-      <div class="fact reveal"><span class="fact__n">3</span><span>etapas na SiDi, do estágio ao júnior</span></div>
+      <div class="fact reveal"><span class="fact__n">5+</span><span>anos em testes de software, do teste manual à estratégia</span></div>
+      <div class="fact reveal"><span class="fact__n">API</span><span>REST e contrato entre microsserviços, com Postman e Pytest</span></div>
+      <div class="fact reveal"><span class="fact__n">E2E</span><span>automação de front-end e back-end com Playwright e Pytest</span></div>
+      <div class="fact reveal"><span class="fact__n">BDD</span><span>cenários escritos no refinamento, antes do código existir</span></div>
     </div>
   </section>
 
@@ -134,41 +146,150 @@
   <!-- TRAJETÓRIA -->
   <section class="section" id="trajetoria">
     <p class="label">[03] trajetória</p>
-    <h2 class="section__title">Até aqui</h2>
+    <h2 class="section__title">Minha trajetória até aqui</h2>
 
-    <div class="timeline">
-      <div class="row row--now reveal">
-        <span class="row__when">2025 – hoje</span>
-        <span class="row__role">Analista de Testes de Software</span>
-        <span class="row__where">Cesla</span>
-      </div>
-      <div class="row reveal">
-        <span class="row__when">2023 – 2025</span>
-        <span class="row__role">Desenvolvedora de Testes Júnior</span>
-        <span class="row__where">SiDi</span>
-      </div>
-      <div class="row reveal">
-        <span class="row__when">2023</span>
-        <span class="row__role">Trainee de Testes</span>
-        <span class="row__where">SiDi</span>
-      </div>
-      <div class="row reveal">
-        <span class="row__when">2021 – 2023</span>
-        <span class="row__role">Estágio em Testes</span>
-        <span class="row__where">SiDi</span>
-      </div>
+    <div class="chapters">
+      <details class="chapter reveal">
+        <summary>
+          <span class="chapter__n">01</span>
+          <span class="chapter__when">ago/2021 – abr/2023</span>
+          <span class="chapter__head">
+            <span class="chapter__role">Estágio em Testes</span>
+            <span class="chapter__line">Onde aprendi a testar</span>
+          </span>
+          <span class="chapter__where">SiDi</span>
+          <span class="chapter__toggle" aria-hidden="true">+</span>
+        </summary>
+        <div class="chapter__body">
+          <p>Entrei num projeto de aplicação web de microsserviços em nuvem, com time ágil. Meu trabalho era manual e era ali que eu aprendia como um sistema quebra.</p>
+          <ul>
+            <li>Escrevia casos de teste a partir das histórias de usuário e executava cada um.</li>
+            <li>Fazia testes funcionais, de regressão, smoke e sanity a cada entrega.</li>
+            <li>Registrava os bugs no Jira com passo a passo e evidência.</li>
+            <li>Participava da análise de defeitos escapados (EDA), olhando o que chegou à produção e por que os testes não pegaram.</li>
+          </ul>
+          <p class="chapter__tags">testes manuais · regressão · smoke e sanity · Jira · EDA</p>
+        </div>
+      </details>
+
+      <details class="chapter reveal">
+        <summary>
+          <span class="chapter__n">02</span>
+          <span class="chapter__when">abr/2023 – mai/2025</span>
+          <span class="chapter__head">
+            <span class="chapter__role">Trainee e Desenvolvedora de Testes Júnior</span>
+            <span class="chapter__line">O mesmo projeto, agora com código</span>
+          </span>
+          <span class="chapter__where">SiDi</span>
+          <span class="chapter__toggle" aria-hidden="true">+</span>
+        </summary>
+        <div class="chapter__body">
+          <p>Em 2023 me formei em Análise e Desenvolvimento de Sistemas e comecei na automação como trainee. Como júnior, já automatizava os cenários sozinha. Os testes manuais e a EDA continuaram comigo o tempo todo.</p>
+          <ul>
+            <li>Automatizei cenários de back-end e de front-end com Pytest e Playwright.</li>
+            <li>Testei APIs REST e contratos entre os microsserviços com Postman e Pytest.</li>
+            <li>Apoiei os fluxos de CI no GitHub Actions, onde os testes automatizados rodavam.</li>
+            <li>Planejava os testes com análise de histórias de usuário, testes estáticos e casos de teste.</li>
+            <li>Segui escrevendo e executando testes manuais e participando da EDA.</li>
+          </ul>
+          <p class="chapter__tags">Python · Pytest · Playwright · Postman · API REST · contrato · GitHub Actions · Git</p>
+        </div>
+      </details>
+
+      <details class="chapter chapter--now reveal">
+        <summary>
+          <span class="chapter__n">03</span>
+          <span class="chapter__when">ago/2025 – hoje</span>
+          <span class="chapter__head">
+            <span class="chapter__role">Analista de Software Pleno</span>
+            <span class="chapter__line">Da execução para a estratégia</span>
+          </span>
+          <span class="chapter__where">Cesla</span>
+          <span class="chapter__toggle" aria-hidden="true">+</span>
+        </summary>
+        <div class="chapter__body">
+          <p>SaaS de segurança do trabalho, compliance e produtividade industrial, em time Scrum. Cuido da qualidade de um dos produtos da plataforma, do refinamento até a métrica do mês.</p>
+          <ul>
+            <li>Defino a estratégia de testes do produto com base em risco, do planejamento à regressão e validação de tickets.</li>
+            <li>Participo do refinamento com produto e tecnologia. Reviso os critérios de aceite e escrevo os cenários em BDD antes do desenvolvimento.</li>
+            <li>Cuido do ciclo de vida dos bugs no Azure DevOps: registro com evidência, classificação, reteste e encerramento.</li>
+            <li>Criei o scorecard de qualidade do time, com 12 indicadores, e painéis ligados à API do Azure DevOps, feitos com apoio de IA generativa.</li>
+            <li>Analisei com IA o histórico de bugs do produto, separando fato, causa raiz e ação tomada. Daí saiu a investigação de causa raiz para bugs reincidentes, que virou processo nos times de produto e tecnologia.</li>
+            <li>Defini os padrões de QA do time e conduzo reuniões quinzenais de qualidade com produto, tecnologia, suporte e liderança.</li>
+            <li>Organizo o backlog de QA e apoio dois QAs júniores.</li>
+          </ul>
+          <p class="chapter__tags">estratégia por risco · shift left · BDD · Azure DevOps · métricas · causa raiz · IA generativa · pessoas</p>
+        </div>
+      </details>
     </div>
 
     <div class="info">
-      <div class="reveal"><p class="label">formação</p><p>Tecnóloga em ADS · UNISAL · 2023</p><p>Técnico em Informática · Salesiana São José · 2020</p><p>Curso Aprendendo a Testar · 4ALL Tests · 2023</p></div>
-      <div class="reveal"><p class="label">ferramentas</p><p>Azure DevOps, Jira, Confluence, Pytest, Playwright, Postman, GitHub Actions, Git, SQL (básico), IA generativa</p></div>
+      <div class="reveal"><p class="label">formação</p><p>Tecnóloga em ADS · UNISAL · 2021 – 2023</p><p>Técnico em Informática · Salesiana São José · 2019 – 2020</p><p>Curso Aprendendo a Testar · 4ALL Tests · 2023</p></div>
       <div class="reveal"><p class="label">idiomas</p><p>Português nativo</p><p>Inglês intermediário</p></div>
+      <div class="reveal"><p class="label">ferramentas</p><p>Postman, Pytest, Playwright, GitHub Actions, Git</p><p>Azure DevOps, Jira, Confluence, SQL</p></div>
+    </div>
+  </section>
+
+  <!-- HABILIDADES -->
+  <section class="section" id="habilidades">
+    <p class="label">[04] habilidades</p>
+    <h2 class="section__title">O que eu sei fazer</h2>
+
+    <div class="skills">
+      <article class="skill reveal">
+        <p class="skill__where">desde 2021 · SiDi e Cesla</p>
+        <h3>Planejamento e testes manuais</h3>
+        <p>Leio a história de usuário, escrevo os casos de teste e executo. Testes funcionais, exploratórios, de regressão, smoke e sanity, e testes estáticos antes do código.</p>
+        <p class="skill__tags">casos de teste · regressão · smoke · sanity · exploratório</p>
+      </article>
+      <article class="skill reveal">
+        <p class="skill__where">2023 – 2025 · SiDi</p>
+        <h3>Automação</h3>
+        <p>Automatizei cenários de back-end e de front-end em Python, com Pytest e Playwright, rodando no pipeline de CI.</p>
+        <p class="skill__tags">Python · Pytest · Playwright · GitHub Actions · Git</p>
+      </article>
+      <article class="skill reveal">
+        <p class="skill__where">2023 – 2025 · SiDi</p>
+        <h3>API e contrato</h3>
+        <p>Testei APIs REST e os contratos entre microsserviços, com coleções no Postman e testes em Pytest.</p>
+        <p class="skill__tags">API REST · contrato · Postman · Pytest</p>
+      </article>
+      <article class="skill reveal">
+        <p class="skill__where">desde 2025 · Cesla</p>
+        <h3>Estratégia e shift left</h3>
+        <p>Decido o que testar, com que profundidade e em que ordem, pelo risco. Entro no refinamento, reviso os critérios de aceite e escrevo os cenários em BDD antes do desenvolvimento.</p>
+        <p class="skill__tags">estratégia por risco · refinamento · critérios de aceite · BDD</p>
+      </article>
+      <article class="skill reveal">
+        <p class="skill__where">desde 2025 · Cesla</p>
+        <h3>Métricas e dados</h3>
+        <p>Montei o scorecard com 12 indicadores e painéis que puxam os dados da API do Azure DevOps. Uso SQL básico para consultas e IA generativa para analisar bugs e montar os painéis.</p>
+        <p class="skill__tags">DDR/DER · SLA · reincidência · tempo de correção · SQL · IA generativa</p>
+      </article>
+      <article class="skill reveal">
+        <p class="skill__where">SiDi e Cesla</p>
+        <h3>Investigação de falhas</h3>
+        <p>Na SiDi, a análise de defeitos escapados. Na Cesla, a investigação de causa raiz de bugs que voltam, com fato, causa e ação.</p>
+        <p class="skill__tags">EDA · causa raiz · reincidência</p>
+      </article>
+      <article class="skill reveal">
+        <p class="skill__where">desde 2025 · Cesla</p>
+        <h3>Processo e pessoas</h3>
+        <p>Defini como o time abre bugs, faz pré-análise de cobertura e valida tickets. Organizo o backlog de QA, apoio dois QAs júniores e levo os números para produto, tecnologia, suporte e liderança a cada 15 dias.</p>
+        <p class="skill__tags">padrões de QA · backlog · mentoria · comunicação</p>
+      </article>
+      <article class="skill reveal">
+        <p class="skill__where">ferramentas do dia a dia</p>
+        <h3>Gestão e documentação</h3>
+        <p>Azure DevOps para testes, bugs e painéis. Jira e Confluence para registro e documentação.</p>
+        <p class="skill__tags">Azure DevOps · Jira · Confluence</p>
+      </article>
     </div>
   </section>
 
   <!-- CONTATO -->
   <section class="section contact" id="contato">
-    <p class="label">[04] contato</p>
+    <p class="label">[05] contato</p>
     <a class="contact__big" href="mailto:isabellarosalimaa@gmail.com">
       <span>Vamos</span>
       <span class="line--outline">conversar</span>
@@ -185,8 +306,12 @@
 
 <footer class="footer">
   <span>© <span id="year"></span> Isabella Rosa</span>
-  <span>testado em mais de um navegador ✓</span>
 </footer>
+
+<button class="mascot" id="mascot" type="button" aria-label="Mascote da Isa. Clique para ela dizer algo.">
+  <span class="mascot__bubble" id="mascotBubble" role="status" aria-live="polite"></span>
+  <svg class="mascot__svg" viewBox="0 0 24 22" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><g class="mascot__body"><rect x="6" y="0" width="1" height="1" class="m-hair2"/><rect x="7" y="0" width="1" height="1" class="m-hair"/><rect x="8" y="0" width="1" height="1" class="m-hair"/><rect x="9" y="0" width="1" height="1" class="m-hair"/><rect x="10" y="0" width="1" height="1" class="m-hair"/><rect x="11" y="0" width="1" height="1" class="m-hair"/><rect x="12" y="0" width="1" height="1" class="m-hair2"/><rect x="4" y="1" width="1" height="1" class="m-hair2"/><rect x="5" y="1" width="1" height="1" class="m-hair"/><rect x="6" y="1" width="1" height="1" class="m-hair"/><rect x="7" y="1" width="1" height="1" class="m-hair"/><rect x="8" y="1" width="1" height="1" class="m-hair"/><rect x="9" y="1" width="1" height="1" class="m-hair"/><rect x="10" y="1" width="1" height="1" class="m-hair"/><rect x="11" y="1" width="1" height="1" class="m-hair"/><rect x="12" y="1" width="1" height="1" class="m-hair"/><rect x="13" y="1" width="1" height="1" class="m-hair"/><rect x="14" y="1" width="1" height="1" class="m-hair2"/><rect x="3" y="2" width="1" height="1" class="m-hair2"/><rect x="4" y="2" width="1" height="1" class="m-hair"/><rect x="5" y="2" width="1" height="1" class="m-hair"/><rect x="6" y="2" width="1" height="1" class="m-hair"/><rect x="7" y="2" width="1" height="1" class="m-hair"/><rect x="8" y="2" width="1" height="1" class="m-hair"/><rect x="9" y="2" width="1" height="1" class="m-hair"/><rect x="10" y="2" width="1" height="1" class="m-hair"/><rect x="11" y="2" width="1" height="1" class="m-hair"/><rect x="12" y="2" width="1" height="1" class="m-hair"/><rect x="13" y="2" width="1" height="1" class="m-hair"/><rect x="14" y="2" width="1" height="1" class="m-hair"/><rect x="15" y="2" width="1" height="1" class="m-hair2"/><rect x="2" y="3" width="1" height="1" class="m-hair2"/><rect x="3" y="3" width="1" height="1" class="m-hair"/><rect x="4" y="3" width="1" height="1" class="m-hair"/><rect x="5" y="3" width="1" height="1" class="m-hair"/><rect x="6" y="3" width="1" height="1" class="m-hair"/><rect x="7" y="3" width="1" height="1" class="m-hair"/><rect x="8" y="3" width="1" height="1" class="m-hair"/><rect x="9" y="3" width="1" height="1" class="m-hair"/><rect x="10" y="3" width="1" height="1" class="m-hair"/><rect x="11" y="3" width="1" height="1" class="m-hair"/><rect x="12" y="3" width="1" height="1" class="m-hair"/><rect x="13" y="3" width="1" height="1" class="m-hair"/><rect x="14" y="3" width="1" height="1" class="m-hair"/><rect x="15" y="3" width="1" height="1" class="m-hair"/><rect x="16" y="3" width="1" height="1" class="m-hair2"/><rect x="2" y="4" width="1" height="1" class="m-hair"/><rect x="3" y="4" width="1" height="1" class="m-hair"/><rect x="4" y="4" width="1" height="1" class="m-hair"/><rect x="5" y="4" width="1" height="1" class="m-hair"/><rect x="6" y="4" width="1" height="1" class="m-hair"/><rect x="7" y="4" width="1" height="1" class="m-skin"/><rect x="8" y="4" width="1" height="1" class="m-skin"/><rect x="9" y="4" width="1" height="1" class="m-skin"/><rect x="10" y="4" width="1" height="1" class="m-skin"/><rect x="11" y="4" width="1" height="1" class="m-hair"/><rect x="12" y="4" width="1" height="1" class="m-hair"/><rect x="13" y="4" width="1" height="1" class="m-hair"/><rect x="14" y="4" width="1" height="1" class="m-hair"/><rect x="15" y="4" width="1" height="1" class="m-hair"/><rect x="16" y="4" width="1" height="1" class="m-hair"/><rect x="2" y="5" width="1" height="1" class="m-hair"/><rect x="3" y="5" width="1" height="1" class="m-hair"/><rect x="4" y="5" width="1" height="1" class="m-hair"/><rect x="5" y="5" width="1" height="1" class="m-skin"/><rect x="6" y="5" width="1" height="1" class="m-skin"/><rect x="7" y="5" width="1" height="1" class="m-skin"/><rect x="8" y="5" width="1" height="1" class="m-skin"/><rect x="9" y="5" width="1" height="1" class="m-skin"/><rect x="10" y="5" width="1" height="1" class="m-skin"/><rect x="11" y="5" width="1" height="1" class="m-skin"/><rect x="12" y="5" width="1" height="1" class="m-skin"/><rect x="13" y="5" width="1" height="1" class="m-hair"/><rect x="14" y="5" width="1" height="1" class="m-hair"/><rect x="15" y="5" width="1" height="1" class="m-hair"/><rect x="16" y="5" width="1" height="1" class="m-hair"/><rect x="2" y="6" width="1" height="1" class="m-hair"/><rect x="3" y="6" width="1" height="1" class="m-hair"/><rect x="4" y="6" width="1" height="1" class="m-skin"/><rect x="5" y="6" width="1" height="1" class="m-skin"/><rect x="6" y="6" width="1" height="1" class="m-skin"/><rect x="7" y="6" width="1" height="1" class="m-skin"/><rect x="8" y="6" width="1" height="1" class="m-skin"/><rect x="9" y="6" width="1" height="1" class="m-skin"/><rect x="10" y="6" width="1" height="1" class="m-skin"/><rect x="11" y="6" width="1" height="1" class="m-skin"/><rect x="12" y="6" width="1" height="1" class="m-skin"/><rect x="13" y="6" width="1" height="1" class="m-skin"/><rect x="14" y="6" width="1" height="1" class="m-skin"/><rect x="15" y="6" width="1" height="1" class="m-hair"/><rect x="16" y="6" width="1" height="1" class="m-hair"/><rect x="2" y="7" width="1" height="1" class="m-hair"/><rect x="3" y="7" width="1" height="1" class="m-hair"/><rect x="4" y="7" width="1" height="1" class="m-skin"/><rect x="7" y="7" width="1" height="1" class="m-skin"/><rect x="8" y="7" width="1" height="1" class="m-skin"/><rect x="9" y="7" width="1" height="1" class="m-skin"/><rect x="10" y="7" width="1" height="1" class="m-skin"/><rect x="13" y="7" width="1" height="1" class="m-skin"/><rect x="14" y="7" width="1" height="1" class="m-skin"/><rect x="15" y="7" width="1" height="1" class="m-hair"/><rect x="16" y="7" width="1" height="1" class="m-hair"/><rect x="2" y="8" width="1" height="1" class="m-hair"/><rect x="3" y="8" width="1" height="1" class="m-hair"/><rect x="4" y="8" width="1" height="1" class="m-skin"/><rect x="7" y="8" width="1" height="1" class="m-skin"/><rect x="8" y="8" width="1" height="1" class="m-skin"/><rect x="9" y="8" width="1" height="1" class="m-skin"/><rect x="10" y="8" width="1" height="1" class="m-skin"/><rect x="13" y="8" width="1" height="1" class="m-skin"/><rect x="14" y="8" width="1" height="1" class="m-skin"/><rect x="15" y="8" width="1" height="1" class="m-hair"/><rect x="16" y="8" width="1" height="1" class="m-hair"/><rect x="2" y="9" width="1" height="1" class="m-hair"/><rect x="3" y="9" width="1" height="1" class="m-hair"/><rect x="4" y="9" width="1" height="1" class="m-skin"/><rect x="5" y="9" width="1" height="1" class="m-blush"/><rect x="6" y="9" width="1" height="1" class="m-skin"/><rect x="7" y="9" width="1" height="1" class="m-skin"/><rect x="8" y="9" width="1" height="1" class="m-skin"/><rect x="9" y="9" width="1" height="1" class="m-skin"/><rect x="10" y="9" width="1" height="1" class="m-skin"/><rect x="11" y="9" width="1" height="1" class="m-skin"/><rect x="12" y="9" width="1" height="1" class="m-skin"/><rect x="13" y="9" width="1" height="1" class="m-blush"/><rect x="14" y="9" width="1" height="1" class="m-skin"/><rect x="15" y="9" width="1" height="1" class="m-hair"/><rect x="16" y="9" width="1" height="1" class="m-hair"/><rect x="2" y="10" width="1" height="1" class="m-hair"/><rect x="3" y="10" width="1" height="1" class="m-hair"/><rect x="4" y="10" width="1" height="1" class="m-skin"/><rect x="5" y="10" width="1" height="1" class="m-skin"/><rect x="6" y="10" width="1" height="1" class="m-skin"/><rect x="7" y="10" width="1" height="1" class="m-skin"/><rect x="8" y="10" width="1" height="1" class="m-skin"/><rect x="9" y="10" width="1" height="1" class="m-mouth"/><rect x="10" y="10" width="1" height="1" class="m-mouth"/><rect x="11" y="10" width="1" height="1" class="m-skin"/><rect x="12" y="10" width="1" height="1" class="m-skin"/><rect x="13" y="10" width="1" height="1" class="m-skin"/><rect x="14" y="10" width="1" height="1" class="m-skin"/><rect x="15" y="10" width="1" height="1" class="m-hair"/><rect x="16" y="10" width="1" height="1" class="m-hair"/><rect x="2" y="11" width="1" height="1" class="m-hair"/><rect x="3" y="11" width="1" height="1" class="m-hair"/><rect x="4" y="11" width="1" height="1" class="m-hair"/><rect x="5" y="11" width="1" height="1" class="m-skin"/><rect x="6" y="11" width="1" height="1" class="m-skin"/><rect x="7" y="11" width="1" height="1" class="m-skin"/><rect x="8" y="11" width="1" height="1" class="m-skin"/><rect x="9" y="11" width="1" height="1" class="m-skin"/><rect x="10" y="11" width="1" height="1" class="m-skin"/><rect x="11" y="11" width="1" height="1" class="m-skin"/><rect x="12" y="11" width="1" height="1" class="m-skin"/><rect x="13" y="11" width="1" height="1" class="m-skin"/><rect x="14" y="11" width="1" height="1" class="m-hair"/><rect x="15" y="11" width="1" height="1" class="m-hair"/><rect x="16" y="11" width="1" height="1" class="m-hair"/><rect x="2" y="12" width="1" height="1" class="m-hair"/><rect x="3" y="12" width="1" height="1" class="m-hair"/><rect x="4" y="12" width="1" height="1" class="m-hair"/><rect x="5" y="12" width="1" height="1" class="m-hair"/><rect x="6" y="12" width="1" height="1" class="m-skin"/><rect x="7" y="12" width="1" height="1" class="m-skin"/><rect x="8" y="12" width="1" height="1" class="m-skin"/><rect x="9" y="12" width="1" height="1" class="m-skin"/><rect x="10" y="12" width="1" height="1" class="m-skin"/><rect x="11" y="12" width="1" height="1" class="m-skin"/><rect x="12" y="12" width="1" height="1" class="m-skin"/><rect x="13" y="12" width="1" height="1" class="m-hair"/><rect x="14" y="12" width="1" height="1" class="m-hair"/><rect x="15" y="12" width="1" height="1" class="m-hair"/><rect x="16" y="12" width="1" height="1" class="m-hair"/><rect x="2" y="13" width="1" height="1" class="m-hair"/><rect x="3" y="13" width="1" height="1" class="m-hair"/><rect x="4" y="13" width="1" height="1" class="m-hair"/><rect x="5" y="13" width="1" height="1" class="m-hair"/><rect x="6" y="13" width="1" height="1" class="m-hair"/><rect x="7" y="13" width="1" height="1" class="m-skin2"/><rect x="8" y="13" width="1" height="1" class="m-skin2"/><rect x="9" y="13" width="1" height="1" class="m-skin2"/><rect x="10" y="13" width="1" height="1" class="m-skin2"/><rect x="11" y="13" width="1" height="1" class="m-skin2"/><rect x="12" y="13" width="1" height="1" class="m-hair"/><rect x="13" y="13" width="1" height="1" class="m-hair"/><rect x="14" y="13" width="1" height="1" class="m-hair"/><rect x="15" y="13" width="1" height="1" class="m-hair"/><rect x="16" y="13" width="1" height="1" class="m-hair"/><rect x="2" y="14" width="1" height="1" class="m-hair"/><rect x="3" y="14" width="1" height="1" class="m-hair"/><rect x="4" y="14" width="1" height="1" class="m-hair"/><rect x="5" y="14" width="1" height="1" class="m-hair"/><rect x="6" y="14" width="1" height="1" class="m-shirt"/><rect x="7" y="14" width="1" height="1" class="m-shirt"/><rect x="8" y="14" width="1" height="1" class="m-skin2"/><rect x="9" y="14" width="1" height="1" class="m-skin2"/><rect x="10" y="14" width="1" height="1" class="m-skin2"/><rect x="11" y="14" width="1" height="1" class="m-shirt"/><rect x="12" y="14" width="1" height="1" class="m-shirt"/><rect x="13" y="14" width="1" height="1" class="m-hair"/><rect x="14" y="14" width="1" height="1" class="m-hair"/><rect x="15" y="14" width="1" height="1" class="m-hair"/><rect x="16" y="14" width="1" height="1" class="m-hair"/><rect x="2" y="15" width="1" height="1" class="m-hair2"/><rect x="3" y="15" width="1" height="1" class="m-hair"/><rect x="4" y="15" width="1" height="1" class="m-hair"/><rect x="5" y="15" width="1" height="1" class="m-shirt"/><rect x="6" y="15" width="1" height="1" class="m-shirt"/><rect x="7" y="15" width="1" height="1" class="m-shirt"/><rect x="8" y="15" width="1" height="1" class="m-shirt"/><rect x="9" y="15" width="1" height="1" class="m-shirt"/><rect x="10" y="15" width="1" height="1" class="m-shirt"/><rect x="11" y="15" width="1" height="1" class="m-shirt"/><rect x="12" y="15" width="1" height="1" class="m-shirt"/><rect x="13" y="15" width="1" height="1" class="m-shirt"/><rect x="14" y="15" width="1" height="1" class="m-hair"/><rect x="15" y="15" width="1" height="1" class="m-hair"/><rect x="16" y="15" width="1" height="1" class="m-hair2"/><rect x="3" y="16" width="1" height="1" class="m-hair2"/><rect x="4" y="16" width="1" height="1" class="m-shirt"/><rect x="5" y="16" width="1" height="1" class="m-shirt"/><rect x="6" y="16" width="1" height="1" class="m-shirt"/><rect x="7" y="16" width="1" height="1" class="m-shirt"/><rect x="8" y="16" width="1" height="1" class="m-shirt"/><rect x="9" y="16" width="1" height="1" class="m-shirt"/><rect x="10" y="16" width="1" height="1" class="m-shirt"/><rect x="11" y="16" width="1" height="1" class="m-shirt"/><rect x="12" y="16" width="1" height="1" class="m-shirt"/><rect x="13" y="16" width="1" height="1" class="m-shirt"/><rect x="14" y="16" width="1" height="1" class="m-shirt"/><rect x="15" y="16" width="1" height="1" class="m-shirt"/><rect x="16" y="16" width="1" height="1" class="m-hair2"/><rect x="3" y="17" width="1" height="1" class="m-shirt"/><rect x="4" y="17" width="1" height="1" class="m-shirt"/><rect x="5" y="17" width="1" height="1" class="m-shirt"/><rect x="6" y="17" width="1" height="1" class="m-shirt"/><rect x="7" y="17" width="1" height="1" class="m-shirt"/><rect x="8" y="17" width="1" height="1" class="m-shirt"/><rect x="9" y="17" width="1" height="1" class="m-shirt"/><rect x="10" y="17" width="1" height="1" class="m-shirt"/><rect x="11" y="17" width="1" height="1" class="m-shirt"/><rect x="12" y="17" width="1" height="1" class="m-shirt"/><rect x="13" y="17" width="1" height="1" class="m-shirt"/><rect x="14" y="17" width="1" height="1" class="m-shirt"/><rect x="15" y="17" width="1" height="1" class="m-shirt"/><rect x="16" y="17" width="1" height="1" class="m-shirt"/><rect x="2" y="18" width="1" height="1" class="m-skin"/><rect x="3" y="18" width="1" height="1" class="m-shirt"/><rect x="4" y="18" width="1" height="1" class="m-shirt"/><rect x="5" y="18" width="1" height="1" class="m-shirt"/><rect x="6" y="18" width="1" height="1" class="m-shirt"/><rect x="7" y="18" width="1" height="1" class="m-shirt"/><rect x="8" y="18" width="1" height="1" class="m-shirt"/><rect x="9" y="18" width="1" height="1" class="m-shirt"/><rect x="10" y="18" width="1" height="1" class="m-shirt"/><rect x="11" y="18" width="1" height="1" class="m-shirt"/><rect x="12" y="18" width="1" height="1" class="m-shirt"/><rect x="13" y="18" width="1" height="1" class="m-shirt"/><rect x="14" y="18" width="1" height="1" class="m-shirt"/><rect x="15" y="18" width="1" height="1" class="m-shirt"/><rect x="16" y="18" width="1" height="1" class="m-shirt"/><rect x="17" y="18" width="1" height="1" class="m-skin"/><rect x="2" y="19" width="1" height="1" class="m-skin"/><rect x="3" y="19" width="1" height="1" class="m-shirt"/><rect x="4" y="19" width="1" height="1" class="m-shirt"/><rect x="5" y="19" width="1" height="1" class="m-shirt"/><rect x="6" y="19" width="1" height="1" class="m-shirt"/><rect x="7" y="19" width="1" height="1" class="m-shirt2"/><rect x="8" y="19" width="1" height="1" class="m-shirt2"/><rect x="9" y="19" width="1" height="1" class="m-shirt2"/><rect x="10" y="19" width="1" height="1" class="m-shirt2"/><rect x="11" y="19" width="1" height="1" class="m-shirt2"/><rect x="12" y="19" width="1" height="1" class="m-shirt"/><rect x="13" y="19" width="1" height="1" class="m-shirt"/><rect x="14" y="19" width="1" height="1" class="m-shirt"/><rect x="15" y="19" width="1" height="1" class="m-shirt"/><rect x="16" y="19" width="1" height="1" class="m-shirt"/><rect x="17" y="19" width="1" height="1" class="m-skin"/><rect x="3" y="20" width="1" height="1" class="m-shirt"/><rect x="4" y="20" width="1" height="1" class="m-shirt"/><rect x="5" y="20" width="1" height="1" class="m-shirt"/><rect x="6" y="20" width="1" height="1" class="m-shirt"/><rect x="7" y="20" width="1" height="1" class="m-shirt"/><rect x="8" y="20" width="1" height="1" class="m-shirt"/><rect x="9" y="20" width="1" height="1" class="m-shirt"/><rect x="10" y="20" width="1" height="1" class="m-shirt"/><rect x="11" y="20" width="1" height="1" class="m-shirt"/><rect x="12" y="20" width="1" height="1" class="m-shirt"/><rect x="13" y="20" width="1" height="1" class="m-shirt"/><rect x="14" y="20" width="1" height="1" class="m-shirt"/><rect x="15" y="20" width="1" height="1" class="m-shirt"/><rect x="16" y="20" width="1" height="1" class="m-shirt"/><rect x="3" y="21" width="1" height="1" class="m-shirt2"/><rect x="4" y="21" width="1" height="1" class="m-shirt2"/><rect x="5" y="21" width="1" height="1" class="m-shirt2"/><rect x="6" y="21" width="1" height="1" class="m-shirt2"/><rect x="7" y="21" width="1" height="1" class="m-shirt2"/><rect x="8" y="21" width="1" height="1" class="m-shirt2"/><rect x="9" y="21" width="1" height="1" class="m-shirt2"/><rect x="10" y="21" width="1" height="1" class="m-shirt2"/><rect x="11" y="21" width="1" height="1" class="m-shirt2"/><rect x="12" y="21" width="1" height="1" class="m-shirt2"/><rect x="13" y="21" width="1" height="1" class="m-shirt2"/><rect x="14" y="21" width="1" height="1" class="m-shirt2"/><rect x="15" y="21" width="1" height="1" class="m-shirt2"/><rect x="16" y="21" width="1" height="1" class="m-shirt2"/><rect x="17" y="21" width="1" height="1" class="m-shirt2"/><g class="mascot__eyes"><rect x="5" y="7" width="1" height="1" class="m-eye"/><rect x="6" y="7" width="1" height="1" class="m-eye"/><rect x="11" y="7" width="1" height="1" class="m-eye"/><rect x="12" y="7" width="1" height="1" class="m-eye"/><rect x="5" y="8" width="1" height="1" class="m-eye"/><rect x="6" y="8" width="1" height="1" class="m-shine"/><rect x="11" y="8" width="1" height="1" class="m-eye"/><rect x="12" y="8" width="1" height="1" class="m-shine"/></g></g><g class="mascot__lens"><rect x="19" y="12" width="1" height="1" class="m-lens"/><rect x="20" y="12" width="1" height="1" class="m-lens"/><rect x="21" y="12" width="1" height="1" class="m-lens"/><rect x="18" y="13" width="1" height="1" class="m-lens"/><rect x="22" y="13" width="1" height="1" class="m-lens"/><rect x="18" y="14" width="1" height="1" class="m-lens"/><rect x="20" y="14" width="1" height="1" class="m-glass"/><rect x="19" y="13" width="1" height="1" class="m-glass"/><rect x="20" y="13" width="1" height="1" class="m-glass"/><rect x="21" y="13" width="1" height="1" class="m-glass"/><rect x="19" y="14" width="1" height="1" class="m-glass"/><rect x="21" y="14" width="1" height="1" class="m-glass"/><rect x="19" y="15" width="1" height="1" class="m-glass"/><rect x="20" y="15" width="1" height="1" class="m-glass"/><rect x="21" y="15" width="1" height="1" class="m-glass"/><rect x="22" y="14" width="1" height="1" class="m-lens"/><rect x="18" y="15" width="1" height="1" class="m-lens"/><rect x="22" y="15" width="1" height="1" class="m-lens"/><rect x="19" y="16" width="1" height="1" class="m-lens"/><rect x="20" y="16" width="1" height="1" class="m-lens"/><rect x="21" y="16" width="1" height="1" class="m-lens"/><rect x="18" y="17" width="1" height="1" class="m-handle"/><rect x="18" y="18" width="1" height="1" class="m-handle"/></g></svg>
+</button>
 
 <script src="script.js"></script>
 </body>
