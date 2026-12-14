@@ -296,7 +296,7 @@ a { color: inherit; }
 .contact__big > span:first-child { display: block; }
 .contact__big .line--outline { transition: color .3s ease, -webkit-text-stroke-color .3s ease; }
 .contact__big:hover .line--outline { color: var(--lime); -webkit-text-stroke-color: var(--lime); }
-.contact__arrow { color: var(--lime); font-size: .6em; vertical-align: top; transition: transform .3s ease; }
+.contact__arrow { color: var(--lime); width: .62em; height: .62em; vertical-align: top; margin-top: .06em; transition: transform .3s ease; }
 .contact__big:hover .contact__arrow { transform: translate(8px, -8px); }
 .contact__sub { font-family: var(--mono); font-size: 1.05rem; color: var(--muted); max-width: 560px; margin: 0 0 32px; }
 .contact__links { display: flex; flex-wrap: wrap; gap: 12px; }
